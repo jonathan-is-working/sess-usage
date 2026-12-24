@@ -27,6 +27,8 @@ _Reads `sess usage --json` and stays out of the way._
 
 <div align="center">
   <img src="assets/preview.png" alt="Top bar icons and quota menu" width="340" />
+  <br /><br />
+  <img src="assets/desktop.png" alt="Full desktop with the quota menu open" width="720" />
 </div>
 
 ---
