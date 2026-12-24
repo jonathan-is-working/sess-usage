@@ -117,23 +117,6 @@ export function rowTitle(row) {
     return row.scope ? `${row.scope} · ${row.window}` : row.window;
 }
 
-/** Human strings for extras. */
-export function extraLines(report) {
-    const out = [];
-    for (const e of report.extra ?? []) {
-        if (typeof e === 'string')
-            out.push(e);
-        else if (e && typeof e === 'object') {
-            for (const [k, v] of Object.entries(e)) {
-                if (k === 'group')
-                    continue;
-                out.push(`${k.replace(/_/g, ' ')}: ${v}`);
-            }
-        }
-    }
-    return out;
-}
-
 export function agoLabel(ts, now) {
     const d = Math.max(0, now - ts);
     if (d < 60)

@@ -208,9 +208,6 @@ class SessUsageIndicator extends PanelMenu.Button {
                 const reset = U.resetLabel(row, now);
                 this._addQuota(U.rowTitle(row).replace(/(?<!^all) models/gi, ''), U.pctLeft(row), U.shortReset(row, now) || reset);
             }
-            const extras = U.extraLines(rep);
-            if (extras.length)
-                this._addText(`<span alpha="45%"><small>${esc(extras.join(' · '))}</small></span>`);
         });
     }
 

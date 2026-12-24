@@ -27,8 +27,6 @@ eq(U.resetLabel({used: 0.5, resets_at: at(8, 16, 0)}, now), 'resets in 3d 06h (T
 eq(U.resetLabel({used: 0.5, resets_at: now - 5}, now), 'reset since measured', 'past');
 eq(U.minFiveHour({rows: [{window: '5 h', used: 0.5}, {window: '5 h', used: 0.8}, {window: 'week', used: 0.99}]}), 20, 'min5h');
 eq(U.buildPath('/h', '/usr/bin'), '/h/.cargo/bin:/h/.local/bin:/h/.npm-global/bin:/usr/bin', 'path');
-eq(U.extraLines({extra: ['subscription', {credits: '0'}, {group: ['a', 'b']}, {reset_credits: 1}]}),
-    ['subscription', 'credits: 0', 'reset credits: 1'], 'extras');
 
 const st = new Map();
 const rep = u => [{provider_id: 'claude', rows: [{scope: '', window: '5 h', used: u, resets_at: 100}]}];
