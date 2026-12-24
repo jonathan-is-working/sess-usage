@@ -1,0 +1,7 @@
+{
+  "uuid": "sess-usage@agent-sessions",
+  "name": "Sess Usage",
+  "description": "AI subscription quotas (Claude, Antigravity, Codex, custom) in the top bar, fed by `sess usage --json`.",
+  "shell-version": ["50", "51"],
+  "url": "https://github.com/jonathan-is-working/sess-usage"
+}
