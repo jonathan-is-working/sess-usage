@@ -20,7 +20,6 @@ export default class SessUsageExtension extends Extension {
         this._pathEnv = buildPath(GLib.get_home_dir(), GLib.getenv('PATH'));
 
         this._indicator = new Indicator(force => this._refresh(force), this.path);
-        this._indicator.setPathEnv(this._pathEnv);
         // The shell may destroy the indicator itself (e.g. at shutdown) before
         // disable(): drop the reference so late fetch callbacks touch nothing.
         this._indicator.connect('destroy', () => {

@@ -38,7 +38,6 @@ _Reads `sess usage --json` and stays out of the way._
 - **Icons only** - one icon per provider in the bar, tinted when a quota runs low
 - **Compact menu** - every window (5 h, week) with a thin bar, percent left and reset time
 - **Low-quota alerts** - a notification when a 5 h quota drops under 20 %
-- **Dashboard shortcut** - open the full `sess usage` view in your terminal
 - **Any provider** - Claude, Antigravity, Codex and custom `[[usage]]` sources
 
 ---

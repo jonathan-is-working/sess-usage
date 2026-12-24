@@ -14,7 +14,6 @@ import * as U from './usage.js';
 const COLORS = {ok: '#ffffff', warn: '#e0a96d', bad: '#e07a6d', unknown: '#8d8d8d'};
 const BAR_W = 280;
 const BAR_H = 3;
-const TERMINALS = [['kgx'], ['ptyxis', '--'], ['gnome-terminal', '--']];
 
 function esc(s) {
     return GLib.markup_escape_text(String(s), -1);
@@ -29,7 +28,6 @@ class SessUsageIndicator extends PanelMenu.Button {
         this._reports = null;
         this._error = null;
         this._updatedAt = 0;
-        this._pathEnv = null;
 
         this._box = new St.BoxLayout({y_align: Clutter.ActorAlign.CENTER, style: 'spacing: 10px;'});
         this._box.add_child(new St.Label({text: '…', y_align: Clutter.ActorAlign.CENTER}));
@@ -42,17 +40,6 @@ class SessUsageIndicator extends PanelMenu.Button {
         this._footer = {label: new St.Label({text: 'Not updated yet', x_expand: true, opacity: 110,
             y_align: Clutter.ActorAlign.CENTER, style: 'font-size: 0.82em;'})};
         foot.add_child(this._footer.label);
-        const btn = (icon, cb) => {
-            const b = new St.Button({
-                child: new St.Icon({icon_name: icon, icon_size: 14}),
-                style_class: 'button', can_focus: true, opacity: 170,
-                style: 'padding: 3px 7px; border-radius: 99px; margin-left: 4px;',
-            });
-            b.connect('clicked', cb);
-            return b;
-        };
-        foot.add_child(btn('view-refresh-symbolic', () => this._onRefresh(true)));
-        foot.add_child(btn('utilities-terminal-symbolic', () => { this.menu.close(); this._openDashboard(); }));
         this.menu.addMenuItem(foot);
 
         this.menu.connect('open-state-changed', (_m, open) => {
@@ -62,10 +49,6 @@ class SessUsageIndicator extends PanelMenu.Button {
             }
         });
         this._renderMenu();
-    }
-
-    setPathEnv(p) {
-        this._pathEnv = p;
     }
 
     setBusy(busy) {
@@ -134,15 +117,30 @@ class SessUsageIndicator extends PanelMenu.Button {
         }
     }
 
-    _addText(markup, style) {
+    _refreshButton() {
+        const b = new St.Button({
+            child: new St.Icon({icon_name: 'view-refresh-symbolic', icon_size: 14}),
+            style_class: 'button',
+            can_focus: true,
+            opacity: 170,
+            y_align: Clutter.ActorAlign.CENTER,
+            style: 'padding: 3px 7px; border-radius: 99px; margin-left: 8px;',
+        });
+        b.connect('clicked', () => this._onRefresh(true));
+        return b;
+    }
+
+    _addText(markup, style = '', trailing = null) {
         const item = new PopupMenu.PopupBaseMenuItem({reactive: false, can_focus: false});
         item.style = 'padding: 2px 14px;';
-        const l = new St.Label({text: '', x_expand: true});
+        const l = new St.Label({text: '', x_expand: true, y_align: Clutter.ActorAlign.CENTER});
         l.clutter_text.use_markup = true;
         l.clutter_text.set_markup(markup);
         if (style)
             l.style = style;
         item.add_child(l);
+        if (trailing)
+            item.add_child(trailing);
         this._body.addMenuItem(item);
     }
 
@@ -188,18 +186,23 @@ class SessUsageIndicator extends PanelMenu.Button {
     _renderMenu() {
         this._body.removeAll();
         if (this._error && !this._reports) {
-            this._addText(`<span color="${COLORS.warn}">${esc(this._error)}</span>`);
+            this._addText(`<span color="${COLORS.warn}">${esc(this._error)}</span>`, '', this._refreshButton());
             return;
         }
         if (!this._reports) {
-            this._addText('<span alpha="55%">Loading…</span>');
+            this._addText('<span alpha="55%">Loading…</span>', '', this._refreshButton());
+            return;
+        }
+        if (this._reports.length === 0) {
+            this._addText('<span alpha="55%">No providers</span>', '', this._refreshButton());
             return;
         }
         const now = Math.floor(Date.now() / 1000);
         this._reports.forEach((rep, i) => {
             this._addText(
                 `<span alpha="55%"><small><b>${esc(U.providerName(rep.provider_id).toUpperCase())}</b></small></span>`,
-                i > 0 ? 'margin-top: 6px;' : '');
+                i > 0 ? 'margin-top: 6px;' : '',
+                i === 0 ? this._refreshButton() : null);
             if (rep.error) {
                 this._addText(`<span color="${COLORS.warn}">${esc(rep.error)}</span>`);
                 return;
@@ -218,25 +221,5 @@ class SessUsageIndicator extends PanelMenu.Button {
             this._footer.label.text = `Updated ${U.agoLabel(this._updatedAt, Math.floor(Date.now() / 1000))}`;
         else
             this._footer.label.text = 'Not updated yet';
-    }
-
-    _openDashboard() {
-        const env = this._pathEnv;
-        for (const term of TERMINALS) {
-            const exe = GLib.find_program_in_path(term[0]);
-            if (!exe)
-                continue;
-            try {
-                const launcher = new Gio.SubprocessLauncher({flags: Gio.SubprocessFlags.NONE});
-                if (env)
-                    launcher.setenv('PATH', env, true);
-                launcher.spawnv([exe, ...term.slice(1), 'sess', 'usage']);
-            } catch (e) {
-                console.error(`sess-usage: cannot launch ${term[0]}: ${e.message}`);
-                continue;
-            }
-            return;
-        }
-        console.error('sess-usage: no terminal found (kgx, ptyxis, gnome-terminal)');
     }
 });
