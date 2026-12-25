@@ -3,48 +3,28 @@
 # 📊 Sess Usage
 
 **Your AI subscription quotas, one glance away in the GNOME top bar.**
-_Reads `sess usage --json` and stays out of the way._
 
-[![CI](https://img.shields.io/github/actions/workflow/status/jonathan-is-working/sess-usage/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI)](https://github.com/jonathan-is-working/sess-usage/actions/workflows/ci.yml)
-[![GNOME Shell](https://img.shields.io/badge/GNOME%20Shell-50%20%7C%2051-4A86CF?style=for-the-badge&logo=gnome&logoColor=white)](https://www.gnome.org/)
-[![License](https://img.shields.io/badge/License-MIT%20%2F%20Apache--2.0-blue?style=for-the-badge)](#-license)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=for-the-badge)](CONTRIBUTING.md)
+[![CI](https://github.com/jonathan-is-working/sess-usage/actions/workflows/ci.yml/badge.svg)](https://github.com/jonathan-is-working/sess-usage/actions/workflows/ci.yml)
+[![GNOME Shell 50 and 51](https://img.shields.io/badge/GNOME%20Shell-50%20%7C%2051-4A86CF)](#install)
+[![License: MIT or Apache-2.0](https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-blue)](#license)
 
-<p align="center">
-  <a href="#-preview">Preview</a> •
-  <a href="#-features">Features</a> •
-  <a href="#-quick-start">Quick Start</a> •
-  <a href="#%EF%B8%8F-commands">Commands</a> •
-  <a href="#-contributing">Contributing</a> •
-  <a href="#-license">License</a>
-</p>
+Sess Usage is a GNOME Shell extension that shows the quotas reported by `sess usage --json`,
+for Claude, Antigravity, Codex and your custom `[[usage]]` sources.
+
+<img src="assets/preview.png" alt="Provider icons in the top bar above the open quota menu" width="340">
 
 </div>
 
----
+## Features
 
-## 🖼️ Preview
+- **Spot a low quota without opening anything.** Each provider gets one icon, which turns amber when 40 % or less of its 5 h window is left, and red at 15 % or less.
+- **Every window in one menu.** The 5 h and weekly quotas each show a thin bar, the percentage left and the time until reset.
+- **Know before you run out.** A notification tells you when a 5 h quota drops under 20 %, and another when it is back.
+- **Always recent, never in the way.** Quotas refresh every 5 minutes, and when you open the menu with data older than 60 s. The `sess` call runs in the background.
 
-<div align="center">
-  <img src="assets/preview.png" alt="Top bar icons and quota menu" width="340" />
-  <br /><br />
-  <img src="assets/desktop.png" alt="Full desktop with the quota menu open" width="720" />
-</div>
+## Install
 
----
-
-## ✨ Features
-
-- **Icons only** - one icon per provider in the bar, tinted when a quota runs low
-- **Compact menu** - every window (5 h, week) with a thin bar, percent left and reset time
-- **Low-quota alerts** - a notification when a 5 h quota drops under 20 %
-- **Any provider** - Claude, Antigravity, Codex and custom `[[usage]]` sources
-
----
-
-## 🚀 Quick Start
-
-**Prerequisites:** GNOME Shell 50 or 51 and [`sess`](https://github.com/jonathan-is-working/agent-sessions) on your `PATH`, `~/.cargo/bin` or `~/.local/bin`.
+You need GNOME Shell 50 or 51 and [`sess`](https://github.com/jonathan-is-working/agent-sessions) on your `PATH`, in `~/.cargo/bin`, `~/.local/bin` or `~/.npm-global/bin`.
 
 ```sh
 git clone https://github.com/jonathan-is-working/sess-usage.git
@@ -52,30 +32,20 @@ cd sess-usage
 make install
 ```
 
-This links the folder into `~/.local/share/gnome-shell/extensions/` and enables it. On Wayland, log out and back in once so the shell picks it up.
+This links the folder into `~/.local/share/gnome-shell/extensions/` and enables it, so keep the clone where it is. On Wayland, log out and back in once so the shell picks it up.
 
----
+`make uninstall` disables the extension and removes the link.
 
-## ⌨️ Commands
+## Use it from your top bar
 
-| Command | Description |
-| :--- | :--- |
-| `make install` | Link the extension for the current user and enable it |
-| `make test` | Run the unit tests of the pure helpers (needs `gjs`) |
-| `make uninstall` | Disable and remove the link |
+Click the icons to open the menu. The round arrow button refreshes right away.
 
----
+<img src="assets/desktop.png" alt="Full GNOME desktop with the quota menu open" width="720">
 
-## 🤝 Contributing
+## Contributing
 
-Issues and pull requests are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for local checks and guidelines.
+Issues and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) has the local checks (`make test` needs `gjs`) and guidelines.
 
----
+## License
 
-## 📜 License
-
-Dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
-
-<div align="center">
-  <sub>Quotas refresh every 5 minutes and when the menu opens with data older than 60 s.</sub>
-</div>
+[MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
